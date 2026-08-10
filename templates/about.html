@@ -1,0 +1,535 @@
+{% extends "base.html" %}
+
+{% block title %}
+    حول الموقع - World Recipes
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="py-5 mb-5">
+
+    <div class="row align-items-center g-5">
+
+        <!-- Text -->
+        <div class="col-lg-6">
+
+            <span class="badge bg-warning text-dark px-3 py-2 mb-3">
+                🌍 World Recipes
+            </span>
+
+            <h1 class="display-4 fw-bold mb-4">
+                🍽️ اكتشف طعم العالم
+                <br>
+                في مكان واحد
+            </h1>
+
+            <p class="lead text-muted">
+                منصة حديثة لاكتشاف أشهر الوصفات من مختلف
+                مطابخ العالم بطريقة بسيطة، جميلة وسهلة.
+            </p>
+
+            <div class="mt-4">
+
+                <a
+                    href="/cuisines"
+                    class="btn btn-warning btn-lg px-4 me-2"
+                >
+                    🌍 اكتشف المطابخ
+                </a>
+
+                <a
+                    href="/"
+                    class="btn btn-outline-dark btn-lg px-4"
+                >
+                    🍴 الوصفات
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Image -->
+        <div class="col-lg-6">
+
+            <div class="position-relative">
+
+                <img
+                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85"
+                    class="img-fluid rounded-4 shadow-lg w-100"
+                    alt="World Recipes"
+                    style="
+                        height: 430px;
+                        object-fit: cover;
+                    "
+                >
+
+                <!-- Floating card -->
+
+                <div
+                    class="position-absolute bottom-0 start-0 m-3
+                           bg-white rounded-4 shadow p-3"
+                >
+
+                    <div class="fw-bold">
+                        ⭐ وصفات عالمية
+                    </div>
+
+                    <small class="text-muted">
+                        من مطابخ مختلفة حول العالم
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section class="py-5 mb-5">
+
+    <div class="row align-items-center g-5">
+
+        <!-- Image -->
+
+        <div class="col-lg-5">
+
+            <img
+                src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1000&q=85"
+                class="img-fluid rounded-4 shadow-lg"
+                alt="Cooking"
+                style="
+                    height: 420px;
+                    width: 100%;
+                    object-fit: cover;
+                "
+                loading="lazy"
+            >
+
+        </div>
+
+
+        <!-- Text -->
+
+        <div class="col-lg-7">
+
+            <span class="text-warning fw-bold">
+                ABOUT US
+            </span>
+
+            <h2 class="display-6 fw-bold mt-2 mb-4">
+                من نحن؟
+            </h2>
+
+            <p class="text-muted fs-5">
+
+                <strong>World Recipes</strong>
+                هو مشروع يهدف إلى جمع أشهر الوصفات العالمية
+                في مكان واحد، مع تقديم معلومات واضحة حول
+                المكونات، خطوات التحضير، مدة الطهي والتقييم.
+
+            </p>
+
+            <p class="text-muted fs-5">
+
+                سواء كنت مبتدئاً في الطبخ أو لديك خبرة كبيرة،
+                يمكنك اكتشاف وصفات متنوعة من المطبخ المغربي،
+                الألماني، الإيطالي، الفرنسي وغيرها من المطابخ.
+
+            </p>
+
+
+            <!-- Features -->
+
+            <div class="row mt-4">
+
+                <div class="col-sm-6 mb-3">
+
+                    <div class="d-flex align-items-center">
+
+                        <div class="fs-2 me-3">
+                            🍳
+                        </div>
+
+                        <div>
+
+                            <h5 class="fw-bold mb-1">
+                                وصفات متنوعة
+                            </h5>
+
+                            <small class="text-muted">
+                                أطباق من ثقافات مختلفة
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-sm-6 mb-3">
+
+                    <div class="d-flex align-items-center">
+
+                        <div class="fs-2 me-3">
+                            👨‍🍳
+                        </div>
+
+                        <div>
+
+                            <h5 class="fw-bold mb-1">
+                                سهلة التحضير
+                            </h5>
+
+                            <small class="text-muted">
+                                خطوات واضحة وبسيطة
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     WHY CHOOSE US
+===================================================== -->
+
+<section class="py-5 mb-5">
+
+    <div class="text-center mb-5">
+
+        <span class="text-warning fw-bold">
+            OUR FEATURES
+        </span>
+
+        <h2 class="display-6 fw-bold mt-2">
+            لماذا تختار World Recipes؟
+        </h2>
+
+        <p class="text-muted">
+            كل ما تحتاجه لاكتشاف عالم الطبخ
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- Card 1 -->
+
+        <div class="col-md-4">
+
+            <div
+                class="card border-0 shadow-sm rounded-4
+                       text-center h-100 p-4"
+            >
+
+                <div
+                    class="mx-auto mb-4 rounded-circle
+                           bg-warning bg-opacity-25
+                           d-flex align-items-center
+                           justify-content-center"
+                    style="
+                        width: 80px;
+                        height: 80px;
+                    "
+                >
+                    <span class="fs-1">
+                        🌍
+                    </span>
+                </div>
+
+                <h4 class="fw-bold">
+                    مطابخ عالمية
+                </h4>
+
+                <p class="text-muted">
+                    اكتشف وصفات من أشهر المطابخ
+                    والثقافات حول العالم.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Card 2 -->
+
+        <div class="col-md-4">
+
+            <div
+                class="card border-0 shadow-sm rounded-4
+                       text-center h-100 p-4"
+            >
+
+                <div
+                    class="mx-auto mb-4 rounded-circle
+                           bg-success bg-opacity-25
+                           d-flex align-items-center
+                           justify-content-center"
+                    style="
+                        width: 80px;
+                        height: 80px;
+                    "
+                >
+                    <span class="fs-1">
+                        📖
+                    </span>
+                </div>
+
+                <h4 class="fw-bold">
+                    وصفات مفصلة
+                </h4>
+
+                <p class="text-muted">
+                    مكونات، خطوات، وقت التحضير
+                    ومعلومات تساعدك على الطبخ بسهولة.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Card 3 -->
+
+        <div class="col-md-4">
+
+            <div
+                class="card border-0 shadow-sm rounded-4
+                       text-center h-100 p-4"
+            >
+
+                <div
+                    class="mx-auto mb-4 rounded-circle
+                           bg-primary bg-opacity-25
+                           d-flex align-items-center
+                           justify-content-center"
+                    style="
+                        width: 80px;
+                        height: 80px;
+                    "
+                >
+                    <span class="fs-1">
+                        📱
+                    </span>
+                </div>
+
+                <h4 class="fw-bold">
+                    متوافق مع جميع الأجهزة
+                </h4>
+
+                <p class="text-muted">
+                    تصميم متجاوب يعمل بشكل جيد
+                    على الهاتف والكمبيوتر واللوحي.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     STATISTICS
+===================================================== -->
+
+<section class="mb-5">
+
+    <div
+        class="card border-0 shadow-lg rounded-4 overflow-hidden"
+    >
+
+        <div class="card-body p-4 p-lg-5">
+
+            <div class="row text-center g-4">
+
+                <!-- Recipes -->
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="fs-1 mb-2">
+                        🍽️
+                    </div>
+
+                    <h2 class="fw-bold text-primary">
+                        {{ recipes|length }}
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        وصفة
+                    </p>
+
+                </div>
+
+
+                <!-- Cuisines -->
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="fs-1 mb-2">
+                        🌍
+                    </div>
+
+                    <h2 class="fw-bold text-success">
+                        {{ cuisines|length }}
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        مطبخ
+                    </p>
+
+                </div>
+
+
+                <!-- Visitors -->
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="fs-1 mb-2">
+                        👥
+                    </div>
+
+                    <h2 class="fw-bold text-danger">
+                        50K+
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        زائر
+                    </p>
+
+                </div>
+
+
+                <!-- Rating -->
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="fs-1 mb-2">
+                        ⭐
+                    </div>
+
+                    <h2 class="fw-bold text-warning">
+                        4.9
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        تقييم
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MISSION
+===================================================== -->
+
+<section class="mb-5">
+
+    <div
+        class="card border-0 rounded-4 overflow-hidden shadow-lg"
+        style="
+            background-image:
+            linear-gradient(
+                rgba(0,0,0,0.75),
+                rgba(0,0,0,0.75)
+            ),
+            url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1600&q=85');
+
+            background-size: cover;
+            background-position: center;
+        "
+    >
+
+        <div
+            class="card-body text-center text-white p-5"
+        >
+
+            <div class="fs-1 mb-3">
+                🎯
+            </div>
+
+            <h2 class="display-6 fw-bold">
+                رسالتنا
+            </h2>
+
+            <p class="lead mt-3 mb-0 mx-auto"
+               style="max-width: 850px;">
+
+                نسعى إلى تقديم تجربة مميزة لعشاق الطبخ
+                من خلال توفير وصفات متنوعة وسهلة،
+                مع معلومات واضحة وتصميم حديث وسريع
+                يساعدك على اكتشاف أطباق جديدة من جميع
+                أنحاء العالم.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CALL TO ACTION
+===================================================== -->
+
+<section class="text-center py-5 mb-4">
+
+    <div class="mb-3 fs-1">
+        👨‍🍳
+    </div>
+
+    <h2 class="fw-bold">
+        مستعد لاكتشاف وصفة جديدة؟
+    </h2>
+
+    <p class="text-muted mb-4">
+        ابدأ رحلتك الآن واكتشف أشهى أطباق العالم.
+    </p>
+
+    <a
+        href="/"
+        class="btn btn-warning btn-lg px-5 fw-bold"
+    >
+        🍽️ استكشف الوصفات
+    </a>
+
+</section>
+
+{% endblock %}

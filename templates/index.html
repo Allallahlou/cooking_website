@@ -1,184 +1,467 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>موقع الطبخ | مطابخ العالم</title>
+{% extends "base.html" %}
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% block title %}
+World Recipes
+{% endblock %}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<base target="_blank">
-</head>
+{% block content %}
 
-<body>
+<!-- ========================= -->
+<!-- HERO -->
+<!-- ========================= -->
 
-  <!-- Header -->
-  <header class="hero" id="home">
-    <div class="overlay"></div>
+<section class="hero">
 
-    <nav class="navbar container">
-      <div class="logo">🍲 مطابخ العالم</div>
+    <div class="container">
 
-      <ul class="nav-links">
-        <li><a href="#home">الرئيسية</a></li>
-        <li><a href="#cuisines">المطابخ</a></li>
-        <li><a href="#recipes">الوصفات</a></li>
-        <li><a href="#about">من نحن</a></li>
-      </ul>
-    </nav>
-
-    <div class="hero-content container">
-      <h1>اكتشف المطبخ المغربي والألماني في موقع واحد</h1>
-      <p>وصفات شهية، معلومات ثقافية، أطباق تقليدية، ومكونات من مطابخ متنوعة.</p>
-
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="ابحث عن وصفة..." onkeyup="searchRecipes()">
-        <button onclick="searchRecipes()">بحث</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Stats -->
-  <section class="stats container">
-    <div class="stat-card">
-      <h3>+2</h3>
-      <p>مطابخ عالمية</p>
-    </div>
-
-    <div class="stat-card">
-      <h3>+6</h3>
-      <p>وصفات متنوعة</p>
-    </div>
-
-    <div class="stat-card">
-      <h3>100%</h3>
-      <p>محتوى غني ومميز</p>
-    </div>
-  </section>
-
-  <!-- Cuisines -->
-  <section class="cuisines-section container" id="cuisines">
-    <div class="section-title">
-      <h2>مطابخ مميزة</h2>
-      <p>تعرف على أشهر المطابخ وثقافتها وأطباقها</p>
-    </div>
-
-    <div class="cuisines-grid">
-      {% for cuisine in cuisines %}
-      <div class="cuisine-card">
-        <img src="{{ cuisine.image }}" alt="{{ cuisine.name }}">
-
-        <div class="cuisine-content">
-          <h3>{{ cuisine.name }}</h3>
-          <p>{{ cuisine.description }}</p>
-
-          <ul>
-            {% for item in cuisine.highlights %}
-            <li>{{ item }}</li>
-            {% endfor %}
-          </ul>
+        <div class="row align-items-center">
+    
+            <!-- النص -->
+            <div class="col-lg-6">
+    
+                <h1 class="display-3 fw-bold">
+                    🍽️
+                    اكتشف أشهى الوصفات
+                    من جميع أنحاء العالم
+                </h1>
+    
+                <p class="lead mt-4">
+                    أكثر من
+                    <strong>{{ recipes|length }}</strong>
+                    وصفة احترافية
+                    من أشهر المطابخ العالمية.
+                </p>
+    
+                <a href="#recipes" class="btn btn-warning btn-lg">
+                    استكشف الوصفات
+                </a>
+    
+            </div>
+    
+            <!-- الصورة -->
+            <div class="col-lg-6 text-center">
+    
+                <img
+                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80"
+                    alt="أطباق ووصفات عالمية"
+                    class="img-fluid hero-image"
+                >
+    
+            </div>
+    
         </div>
+    
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SEARCH -->
+<!-- ========================= -->
+
+<section class="search-section py-5">
+
+<div class="container">
+
+<form method="GET">
+
+<div class="input-group">
+
+<input
+
+type="text"
+
+class="form-control form-control-lg"
+
+placeholder="ابحث عن وصفة..."
+
+name="search">
+
+<button class="btn btn-warning">
+
+<i class="fa fa-search"></i>
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- STATISTICS -->
+<!-- ========================= -->
+
+<section class="container mb-5">
+
+<div class="row text-center">
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<h2>
+
+{{ recipes|length }}
+
+</h2>
+
+<p>
+
+وصفة
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<h2>
+
+{{ cuisines|length }}
+
+</h2>
+
+<p>
+
+مطبخ
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<h2>
+
+50K+
+
+</h2>
+
+<p>
+
+زائر
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<h2>
+
+4.9★
+
+</h2>
+
+<p>
+
+تقييم
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- CUISINES -->
+<!-- ========================= -->
+
+<section class="container mb-5">
+
+<h2 class="section-title">
+
+🌍 المطابخ العالمية
+
+</h2>
+
+<div class="row">
+
+{% for cuisine in cuisines %}
+
+<div class="col-lg-4 mb-4">
+
+<div class="card cuisine-card">
+
+<img
+
+src="{{ cuisine.image }}"
+
+class="card-img-top">
+
+<div class="card-body">
+
+<h4>
+
+{{ cuisine.name }}
+
+</h4>
+
+<p>
+
+{{ cuisine.description }}
+
+</p>
+
+<ul>
+
+{% for item in cuisine.highlights %}
+
+<li>
+
+{{ item }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- RECIPES -->
+<!-- ========================= -->
+
+<section
+
+class="container"
+
+id="recipes">
+
+<h2 class="section-title">
+
+🍽️ أشهر الوصفات
+
+</h2>
+
+<div class="row">
+
+{% for recipe in recipes %}
+<div class="col-lg-4 col-md-6 mb-4">
+
+  <div class="card recipe-card shadow border-0 h-100">
+
+      <div class="position-relative">
+
+          <img src="{{ recipe.image }}"
+               class="card-img-top recipe-image"
+               alt="{{ recipe.title }}">
+
+          <span class="badge bg-danger position-absolute top-0 end-0 m-3">
+              ⭐ {{ recipe.rating }}
+          </span>
+
+          <span class="badge bg-success position-absolute bottom-0 start-0 m-3">
+              {{ recipe.country }}
+          </span>
 
       </div>
-      {% endfor %}
-    </div>
-  </section>
 
-  <!-- Recipes -->
-  <section class="recipes-section container" id="recipes">
-    <div class="section-title">
-      <h2>الوصفات</h2>
-      <p>اختر وصفتك المفضلة واطلع على مكوناتها وطريقة تحضيرها</p>
-    </div>
+      <div class="card-body d-flex flex-column">
 
-    <div class="recipes-grid" id="recipesGrid">
+          <h4 class="card-title">
+              {{ recipe.title }}
+          </h4>
 
-      {% for recipe in recipes %}
-      <div class="recipe-card"
-           data-title="{{ recipe.title }}"
-           data-time="{{ recipe.time }}"
-           data-difficulty="{{ recipe.difficulty }}"
-           data-image="{{ recipe.image }}"
-           data-country="{{ recipe.country }}"
-           data-category="{{ recipe.category }}"
-           data-ingredients='{{ recipe.ingredients | tojson }}'
-           data-steps='{{ recipe.steps | tojson }}'>
+          <p class="text-muted">
 
-        <img src="{{ recipe.image }}" alt="{{ recipe.title }}">
+              {{ recipe.category }}
 
-        <div class="recipe-content">
-          <span class="recipe-country">{{ recipe.country }}</span>
+          </p>
 
-          <h3>{{ recipe.title }}</h3>
+          <div class="row text-center mt-2">
 
-          <div class="recipe-meta">
-            <span>⏱ {{ recipe.time }}</span>
-            <span>🔥 {{ recipe.difficulty }}</span>
+              <div class="col-4">
+
+                  <i class="fa-solid fa-clock text-warning"></i>
+
+                  <br>
+
+                  <small>
+
+                      {{ recipe.time }}
+
+                  </small>
+
+              </div>
+
+              <div class="col-4">
+
+                  <i class="fa-solid fa-fire text-danger"></i>
+
+                  <br>
+
+                  <small>
+
+                      {{ recipe.calories }}
+
+                  </small>
+
+              </div>
+
+              <div class="col-4">
+
+                  <i class="fa-solid fa-users text-primary"></i>
+
+                  <br>
+
+                  <small>
+
+                      {{ recipe.servings }}
+
+                  </small>
+
+              </div>
+
           </div>
 
-          <button class="details-btn" onclick="showRecipeDetails(this)">
-            عرض التفاصيل
-          </button>
-        </div>
+          <hr>
+
+          <div class="mb-3">
+
+              {% for ingredient in recipe.ingredients[:4] %}
+
+                  <span class="badge bg-light text-dark">
+
+                      {{ ingredient }}
+
+                  </span>
+
+              {% endfor %}
+
+          </div>
+
+          <div class="mt-auto">
+
+              <a href="/recipe/{{ recipe.id }}"
+                 class="btn btn-warning w-100">
+
+                  <i class="fa-solid fa-utensils"></i>
+
+                  عرض الوصفة
+
+              </a>
+
+          </div>
 
       </div>
-      {% endfor %}
 
-    </div>
-  </section>
-
-  <!-- About -->
-  <section class="about container" id="about">
-    <div class="about-text">
-      <h2>من نحن</h2>
-      <p>
-        موقع مخصص لعشاق الطبخ واكتشاف المطابخ العالمية، مع التركيز على
-        الأطباق المغربية والألمانية بطريقة أنيقة وسهلة.
-      </p>
-    </div>
-
-    <div class="about-box">
-      <h3>🍴 هدفنا</h3>
-      <p>نقدّم وصفات وثقافة غذائية ومحتوى غني يساعدك تتعرف على مطابخ العالم بطريقة ممتعة.</p>
-    </div>
-  </section>
-
-  <!-- Modal -->
-  <div class="modal" id="recipeModal">
-    <div class="modal-content">
-
-      <span class="close-btn" onclick="closeModal()">&times;</span>
-
-      <img id="modalImage" src="" alt="">
-
-      <h2 id="modalTitle"></h2>
-
-      <div class="modal-meta">
-        <span id="modalTime"></span>
-        <span id="modalDifficulty"></span>
-      </div>
-
-      <div class="modal-section">
-        <h3>المكونات</h3>
-        <ul id="modalIngredients"></ul>
-      </div>
-
-      <div class="modal-section">
-        <h3>طريقة التحضير</h3>
-        <ol id="modalSteps"></ol>
-      </div>
-
-    </div>
   </div>
 
-  <footer>
-    <p>© 2026 مطابخ العالم - جميع الحقوق محفوظة</p>
-  </footer>
+</div>
 
-  <script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endfor %}
 
-</body>
-</html>
+</div>
+
+</section>
+
+<!-- نهاية قسم الوصفات -->
+<section class="py-5 bg-warning text-center mt-5 rounded">
+
+  <div class="container">
+
+      <h2 class="fw-bold">
+
+          🍽️ هل تبحث عن وصفة جديدة كل يوم؟
+
+      </h2>
+
+      <p class="lead">
+
+          اكتشف مئات الوصفات من أشهر المطابخ العالمية.
+
+      </p>
+
+      <a href="#"
+
+         class="btn btn-dark btn-lg">
+
+          تصفح جميع الوصفات
+
+      </a>
+
+  </div>
+
+</section>
+<section class="container my-5">
+
+  <div class="card shadow-lg border-0">
+
+      <div class="card-body p-5 text-center">
+
+          <h2>
+
+              📧 اشترك في النشرة البريدية
+
+          </h2>
+
+          <p>
+
+              توصل بأحدث الوصفات مباشرة إلى بريدك الإلكتروني.
+
+          </p>
+
+          <form class="row justify-content-center">
+
+              <div class="col-md-6">
+
+                  <input
+
+                      type="email"
+
+                      class="form-control form-control-lg"
+
+                      placeholder="البريد الإلكتروني">
+
+              </div>
+
+              <div class="col-md-2">
+
+                  <button class="btn btn-warning btn-lg w-100">
+
+                      اشتراك
+
+                  </button>
+
+              </div>
+
+          </form>
+
+      </div>
+
+  </div>
+
+</section>
+{% endblock %}

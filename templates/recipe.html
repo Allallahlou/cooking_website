@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ recipe.title }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<img
+
+src="{{ recipe.image }}"
+
+class="img-fluid rounded shadow"
+
+alt="{{ recipe.title }}">
+
+</div>
+
+<div class="col-lg-6">
+
+<h1>
+
+{{ recipe.title }}
+
+</h1>
+
+<div class="mb-3">
+
+<span class="badge bg-success">
+
+{{ recipe.country }}
+
+</span>
+
+<span class="badge bg-primary">
+
+{{ recipe.category }}
+
+</span>
+
+<span class="badge bg-warning text-dark">
+
+⭐ {{ recipe.rating }}
+
+</span>
+
+</div>
+
+<p>
+
+⏱️ {{ recipe.time }}
+
+</p>
+
+<p>
+
+👨‍🍳 {{ recipe.difficulty }}
+
+</p>
+
+<p>
+
+👥 {{ recipe.servings }} أشخاص
+
+</p>
+
+<p>
+
+🔥 {{ recipe.calories }} سعرة حرارية
+
+</p>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<h2>
+
+🧾 المكونات
+
+</h2>
+
+<ul class="list-group mb-5">
+
+{% for item in recipe.ingredients %}
+
+<li class="list-group-item">
+
+{{ item }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+<h2>
+
+👨‍🍳 طريقة التحضير
+
+</h2>
+
+<ol class="list-group list-group-numbered mb-5">
+
+{% for step in recipe.steps %}
+
+<li class="list-group-item">
+
+{{ step }}
+
+</li>
+
+{% endfor %}
+
+</ol>
+
+{% if recipe.tips %}
+
+<h2>
+
+💡 نصائح الشيف
+
+</h2>
+
+<ul class="list-group mb-5">
+
+{% for tip in recipe.tips %}
+
+<li class="list-group-item">
+
+{{ tip }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+{% if recipe.nutrition %}
+
+<h2>
+
+🥗 المعلومات الغذائية
+
+</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>البروتين</th>
+
+<td>{{ recipe.nutrition.protein }}</td>
+
+</tr>
+
+<tr>
+
+<th>الكربوهيدرات</th>
+
+<td>{{ recipe.nutrition.carbohydrates }}</td>
+
+</tr>
+
+<tr>
+
+<th>الدهون</th>
+
+<td>{{ recipe.nutrition.fat }}</td>
+
+</tr>
+
+<tr>
+
+<th>الألياف</th>
+
+<td>{{ recipe.nutrition.fiber }}</td>
+
+</tr>
+
+</table>
+
+{% endif %}
+
+<h2 class="mt-5">
+
+🍽️ وصفات مشابهة
+
+</h2>
+
+<div class="row">
+
+{% for item in related %}
+
+<div class="col-md-3 mb-4">
+
+<div class="card h-100 shadow-sm">
+
+<img
+
+src="{{ item.image }}"
+
+class="card-img-top"
+
+alt="{{ item.title }}">
+
+<div class="card-body">
+
+<h5>
+
+{{ item.title }}
+
+</h5>
+
+<p>
+
+⭐ {{ item.rating }}
+
+</p>
+
+<a
+
+href="/recipe/{{ item.id }}"
+
+class="btn btn-warning w-100">
+
+عرض الوصفة
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

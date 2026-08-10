@@ -1,0 +1,603 @@
+{% extends "base.html" %}
+
+{% block title %}
+اتصل بنا - World Recipes
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="py-5 mb-5">
+
+    <div class="row align-items-center g-5">
+
+        <!-- Text -->
+
+        <div class="col-lg-6">
+
+            <span class="badge bg-warning text-dark px-3 py-2 mb-3">
+                📩 CONTACT US
+            </span>
+
+            <h1 class="display-4 fw-bold mb-4">
+                تواصل معنا
+                <br>
+                <span class="text-warning">
+                    نحن هنا لمساعدتك 👨‍🍳
+                </span>
+            </h1>
+
+            <p class="lead text-muted">
+                عندك سؤال، اقتراح، ملاحظة أو وصفة جديدة؟
+                يسعدنا الاستماع إليك ومساعدتك.
+            </p>
+
+            <div class="mt-4">
+
+                <div class="d-flex align-items-center mb-3">
+
+                    <div
+                        class="rounded-circle bg-warning bg-opacity-25
+                               d-flex align-items-center justify-content-center
+                               me-3"
+                        style="width:50px;height:50px;"
+                    >
+                        📧
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            البريد الإلكتروني
+                        </strong>
+
+                        <div class="text-muted">
+                            info@worldrecipes.com
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="d-flex align-items-center">
+
+                    <div
+                        class="rounded-circle bg-success bg-opacity-25
+                               d-flex align-items-center justify-content-center
+                               me-3"
+                        style="width:50px;height:50px;"
+                    >
+                        📍
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            الموقع
+                        </strong>
+
+                        <div class="text-muted">
+                            المغرب 🇲🇦
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Image -->
+
+        <div class="col-lg-6">
+
+            <div class="position-relative">
+
+                <img
+                    src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=85"
+                    class="img-fluid rounded-4 shadow-lg w-100"
+                    alt="Contact World Recipes"
+                    style="
+                        height:420px;
+                        object-fit:cover;
+                    "
+                >
+
+                <div
+                    class="position-absolute bottom-0 start-0
+                           bg-white rounded-4 shadow p-3 m-3"
+                >
+
+                    <div class="fw-bold">
+                        👨‍🍳 World Recipes
+                    </div>
+
+                    <small class="text-muted">
+                        نحب نسمع اقتراحاتكم
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT FORM + INFO
+===================================================== -->
+
+<section class="mb-5">
+
+    <div class="row g-4">
+
+        <!-- Contact Form -->
+
+        <div class="col-lg-7">
+
+            <div
+                class="card border-0 shadow-lg rounded-4 h-100"
+            >
+
+                <div class="card-body p-4 p-lg-5">
+
+                    <div class="mb-4">
+
+                        <span class="text-warning fw-bold">
+                            SEND MESSAGE
+                        </span>
+
+                        <h2 class="fw-bold mt-2">
+                            ✉️ أرسل لنا رسالة
+                        </h2>
+
+                        <p class="text-muted">
+                            املأ النموذج التالي وسنتواصل معك.
+                        </p>
+
+                    </div>
+
+
+                    <form method="POST" action="/contact">
+
+                        <!-- Name -->
+
+                        <div class="mb-3">
+
+                            <label
+                                for="name"
+                                class="form-label fw-bold"
+                            >
+                                الاسم الكامل
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                class="form-control form-control-lg"
+                                placeholder="أدخل اسمك الكامل"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Email -->
+
+                        <div class="mb-3">
+
+                            <label
+                                for="email"
+                                class="form-label fw-bold"
+                            >
+                                البريد الإلكتروني
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                class="form-control form-control-lg"
+                                placeholder="example@email.com"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Subject -->
+
+                        <div class="mb-3">
+
+                            <label
+                                for="subject"
+                                class="form-label fw-bold"
+                            >
+                                الموضوع
+                            </label>
+
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                class="form-control form-control-lg"
+                                placeholder="عنوان الرسالة"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Message -->
+
+                        <div class="mb-4">
+
+                            <label
+                                for="message"
+                                class="form-label fw-bold"
+                            >
+                                الرسالة
+                            </label>
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="6"
+                                class="form-control"
+                                placeholder="اكتب رسالتك هنا..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <!-- Button -->
+
+                        <button
+                            type="submit"
+                            class="btn btn-warning btn-lg
+                                   w-100 fw-bold"
+                        >
+                            📤 إرسال الرسالة
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Contact Information -->
+
+        <div class="col-lg-5">
+
+            <!-- Information -->
+
+            <div
+                class="card border-0 shadow-lg rounded-4 mb-4"
+            >
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold mb-4">
+                        📍 معلومات التواصل
+                    </h3>
+
+                    <hr>
+
+
+                    <!-- Location -->
+
+                    <div class="d-flex mb-4">
+
+                        <div class="fs-3 me-3">
+                            🇲🇦
+                        </div>
+
+                        <div>
+
+                            <h6 class="fw-bold mb-1">
+                                الموقع
+                            </h6>
+
+                            <p class="text-muted mb-0">
+                                المغرب
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div class="d-flex mb-4">
+
+                        <div class="fs-3 me-3">
+                            📧
+                        </div>
+
+                        <div>
+
+                            <h6 class="fw-bold mb-1">
+                                البريد الإلكتروني
+                            </h6>
+
+                            <p class="text-muted mb-0">
+                                info@worldrecipes.com
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Phone -->
+
+                    <div class="d-flex">
+
+                        <div class="fs-3 me-3">
+                            📞
+                        </div>
+
+                        <div>
+
+                            <h6 class="fw-bold mb-1">
+                                الهاتف
+                            </h6>
+
+                            <p class="text-muted mb-0">
+                                +212 600 000 000
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            
+
+</section>
+
+
+<!-- =====================================================
+     FAQ
+===================================================== -->
+
+<section class="py-5 mb-5">
+
+    <div class="text-center mb-5">
+
+        <span class="text-warning fw-bold">
+            FAQ
+        </span>
+
+        <h2 class="display-6 fw-bold mt-2">
+            ❓ الأسئلة الشائعة
+        </h2>
+
+        <p class="text-muted">
+            بعض الأسئلة التي قد تساعدك
+        </p>
+
+    </div>
+
+
+    <div
+        class="accordion shadow-sm rounded-4 overflow-hidden"
+        id="faq"
+    >
+
+        <!-- Question 1 -->
+
+        <div class="accordion-item border-0">
+
+            <h2 class="accordion-header">
+
+                <button
+                    class="accordion-button fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#q1"
+                >
+                    🍽️ هل الوصفات مجانية؟
+                </button>
+
+            </h2>
+
+            <div
+                id="q1"
+                class="accordion-collapse collapse show"
+                data-bs-parent="#faq"
+            >
+
+                <div class="accordion-body text-muted">
+
+                    نعم، يمكنك تصفح الوصفات الموجودة
+                    على الموقع والاستفادة منها مجاناً.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Question 2 -->
+
+        <div class="accordion-item border-0">
+
+            <h2 class="accordion-header">
+
+                <button
+                    class="accordion-button collapsed fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#q2"
+                >
+                    🆕 هل ستتم إضافة وصفات جديدة؟
+                </button>
+
+            </h2>
+
+            <div
+                id="q2"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faq"
+            >
+
+                <div class="accordion-body text-muted">
+
+                    نعم، يمكن تحديث الموقع باستمرار وإضافة
+                    وصفات ومطابخ جديدة.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Question 3 -->
+
+        <div class="accordion-item border-0">
+
+            <h2 class="accordion-header">
+
+                <button
+                    class="accordion-button collapsed fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#q3"
+                >
+                    💡 هل يمكنني اقتراح وصفة؟
+                </button>
+
+            </h2>
+
+            <div
+                id="q3"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faq"
+            >
+
+                <div class="accordion-body text-muted">
+
+                    نعم، يمكنك استعمال نموذج التواصل
+                    وإرسال اقتراحك أو ملاحظتك.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Question 4 -->
+
+        <div class="accordion-item border-0">
+
+            <h2 class="accordion-header">
+
+                <button
+                    class="accordion-button collapsed fw-bold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#q4"
+                >
+                    🌍 هل ستتم إضافة مطابخ أخرى؟
+                </button>
+
+            </h2>
+
+            <div
+                id="q4"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faq"
+            >
+
+                <div class="accordion-body text-muted">
+
+                    نعم، الهدف هو إضافة المزيد من مطابخ
+                    العالم والوصفات المختلفة.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="mb-5">
+
+    <div
+        class="card border-0 rounded-4 shadow-lg text-center
+               text-white overflow-hidden"
+        style="
+            background-image:
+            linear-gradient(
+                rgba(0,0,0,0.75),
+                rgba(0,0,0,0.75)
+            ),
+            url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1600&q=85');
+
+            background-size:cover;
+            background-position:center;
+        "
+    >
+
+        <div class="card-body p-5">
+
+            <div class="fs-1 mb-3">
+                👨‍🍳
+            </div>
+
+            <h2 class="fw-bold">
+                لديك وصفة أو فكرة؟
+            </h2>
+
+            <p class="lead mt-3">
+                شاركنا اقتراحك وساعدنا في تطوير
+                World Recipes.
+            </p>
+
+            <a
+                href="#"
+                class="btn btn-warning btn-lg px-5 fw-bold mt-2"
+            >
+                📩 أرسل اقتراحك
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
